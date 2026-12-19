@@ -3467,10 +3467,18 @@ section,
   .navbar-hero,
   .navbar-solid {
     width: 100%;
-    max-width: 100vw;
     left: 0;
     right: 0;
-    overflow-x: clip;
+  }
+  .nav.is-open {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+  .dock-field,
+  .dock-field input,
+  .dock-field select {
+    min-width: 0;
+    max-width: 100%;
   }
   .service-row {
     width: 100%;
