@@ -10,7 +10,7 @@ export default function Footer() {
             <span className="brand-mark" aria-hidden="true">R</span>
             <span>RouteRide</span>
           </Link>
-          <p className="muted">A sample bus ticket booking site for demonstration purposes.</p>
+          <p className="muted">Search buses, choose your seat and get your e-ticket in minutes.</p>
         </div>
         <div>
           <h4>Important links</h4>
@@ -31,7 +31,7 @@ export default function Footer() {
           <span className="muted">Support: {SITE.supportLine}</span>
         </div>
       </div>
-      <p className="copy container">&copy; {SITE.year} {SITE.name} (sample). All rights reserved.</p>
+      <p className="copy container">&copy; {SITE.year} {SITE.name}. All rights reserved. Demo project: no real bookings or payments are made.</p>
     </footer>
   );
 }

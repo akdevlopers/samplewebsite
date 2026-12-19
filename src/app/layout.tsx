@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Archivo, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 const display = Archivo({
@@ -19,7 +20,7 @@ const body = Inter({
 export const metadata: Metadata = {
   title: "RouteRide | Bus ticket booking",
   description:
-    "Search buses, pick your seat and boarding point, and get your e-ticket. A sample bus ticket booking site.",
+    "Search buses, pick your seat and boarding point, and get your e-ticket.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         {children}
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );

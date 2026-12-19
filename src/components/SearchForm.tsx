@@ -128,7 +128,7 @@ export default function SearchForm() {
             );
           })}
         </div>
-        <p className="service-tagline">Sample bus ticket booking platform</p>
+        <p className="service-tagline">Pick your seat and get an instant e-ticket</p>
       </div>
 
       <div className="search-bar">

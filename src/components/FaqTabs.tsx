@@ -99,7 +99,7 @@ export default function FaqTabs() {
   return (
     <section className="faq-section" id="faq">
       <div className="container">
-        <h2 className="faq-heading">Online Bus Booking FAQ&apos;s</h2>
+        <h2 className="faq-heading">Frequently asked questions</h2>
 
         {/* Category Pills */}
         <div className="faq-tabs" role="tablist">

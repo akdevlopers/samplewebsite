@@ -28,7 +28,7 @@ export default function Offers() {
         <div className="app-banner">
           <div>
             <h3>Get the RouteRide app</h3>
-            <p className="muted">Book, track and manage tickets on the go. Sample banner, not a live download.</p>
+            <p className="muted">Book, track and manage tickets on the go. Launching soon.</p>
           </div>
           <button type="button" className="btn btn-outline" disabled>Coming soon</button>
         </div>

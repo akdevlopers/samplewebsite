@@ -8,7 +8,7 @@ export default function TrainsPage() {
           <p className="hero-pill">Train tickets · Coming soon</p>
           <h1>Train Ticket Booking</h1>
           <p className="hero-lead">
-            Train booking is not live in this sample yet. Buses are available now.
+            Train booking is coming soon. Bus booking is available now.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-white" href="/#search">Search buses</Link>
