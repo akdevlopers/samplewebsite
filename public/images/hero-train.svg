@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#081b2e"/>
-      <stop offset="0.5" stop-color="#163a5e"/>
-      <stop offset="1" stop-color="#3a6494"/>
+      <stop offset="0" stop-color="#0a1b4d"/>
+      <stop offset="0.5" stop-color="#1a44b8"/>
+      <stop offset="1" stop-color="#3b6fd6"/>
     </linearGradient>
   </defs>
 
@@ -11,11 +11,11 @@
   <circle cx="1160" cy="150" r="90" fill="#ffd9b0" opacity="0.18"/>
 
   <!-- hills -->
-  <path d="M0 380 C200 300 380 360 600 320 S1000 360 1200 330 S1500 300 1600 320 L1600 520 L0 520 Z" fill="#0f2a44" opacity="0.9"/>
-  <path d="M0 430 C260 380 520 440 820 400 S1260 420 1600 380 L1600 520 L0 520 Z" fill="#081b2e" opacity="0.9"/>
+  <path d="M0 380 C200 300 380 360 600 320 S1000 360 1200 330 S1500 300 1600 320 L1600 520 L0 520 Z" fill="#12308a" opacity="0.9"/>
+  <path d="M0 430 C260 380 520 440 820 400 S1260 420 1600 380 L1600 520 L0 520 Z" fill="#0a1b4d" opacity="0.9"/>
 
   <!-- birds -->
-  <g fill="none" stroke="#051226" stroke-width="2" stroke-linecap="round">
+  <g fill="none" stroke="#071440" stroke-width="2" stroke-linecap="round">
     <path d="M1700 120 q10 -8 20 0 q10 -8 20 0"/>
     <path d="M1490 170 q8 -6 16 0 q8 -6 16 0"/>
     <path d="M1430 110 q7 -5 14 0 q7 -5 14 0"/>
@@ -23,9 +23,9 @@
 
   <!-- locomotive -->
   <path d="M1150 300 L1190 250 L1250 250 L1262 300" fill="none" stroke="#f4efe4" stroke-width="5"/>
-  <rect x="1040" y="300" width="280" height="140" rx="18" fill="#1f3d63"/>
-  <path d="M1040 330 Q1000 380 1030 440 L1040 440 Z" fill="#1f3d63"/>
-  <rect x="1070" y="315" width="150" height="52" rx="10" fill="#1d2b4f"/>
+  <rect x="1040" y="300" width="280" height="140" rx="18" fill="#1b3f9e"/>
+  <path d="M1040 330 Q1000 380 1030 440 L1040 440 Z" fill="#1b3f9e"/>
+  <rect x="1070" y="315" width="150" height="52" rx="10" fill="#12256b"/>
   <rect x="1078" y="323" width="60" height="10" rx="5" fill="#ffffff" opacity="0.25"/>
   <rect x="1040" y="380" width="280" height="10" fill="#f5e6b8"/>
   <rect x="1040" y="390" width="280" height="50" rx="10" fill="#f4efe4"/>
@@ -41,14 +41,14 @@
   <!-- coaches -->
   <g>
     <rect x="1335" y="300" width="85" height="140" rx="8" fill="#f4efe4"/>
-    <rect x="1345" y="318" width="65" height="36" rx="4" fill="#1b3554" opacity="0.9"/>
-    <rect x="1335" y="372" width="85" height="8" fill="#c9a24b"/>
+    <rect x="1345" y="318" width="65" height="36" rx="4" fill="#16378f" opacity="0.9"/>
+    <rect x="1335" y="372" width="85" height="8" fill="#2563eb"/>
     <rect x="1430" y="300" width="85" height="140" rx="8" fill="#f4efe4"/>
-    <rect x="1440" y="318" width="65" height="36" rx="4" fill="#1b3554" opacity="0.9"/>
-    <rect x="1430" y="372" width="85" height="8" fill="#c9a24b"/>
+    <rect x="1440" y="318" width="65" height="36" rx="4" fill="#16378f" opacity="0.9"/>
+    <rect x="1430" y="372" width="85" height="8" fill="#2563eb"/>
     <rect x="1525" y="300" width="85" height="140" rx="8" fill="#f4efe4"/>
-    <rect x="1535" y="318" width="65" height="36" rx="4" fill="#1b3554" opacity="0.9"/>
-    <rect x="1525" y="372" width="85" height="8" fill="#c9a24b"/>
+    <rect x="1535" y="318" width="65" height="36" rx="4" fill="#16378f" opacity="0.9"/>
+    <rect x="1525" y="372" width="85" height="8" fill="#2563eb"/>
   </g>
   <g fill="#111111">
     <circle cx="1355" cy="452" r="13"/><circle cx="1400" cy="452" r="13"/>
@@ -57,6 +57,6 @@
   </g>
 
   <!-- track -->
-  <rect x="0" y="466" width="1600" height="8" fill="#051226" opacity="0.6"/>
-  <path d="M0 478 H1600" stroke="#051226" stroke-width="14" opacity="0.35" stroke-dasharray="36 22"/>
+  <rect x="0" y="466" width="1600" height="8" fill="#071440" opacity="0.6"/>
+  <path d="M0 478 H1600" stroke="#071440" stroke-width="14" opacity="0.35" stroke-dasharray="36 22"/>
 </svg>

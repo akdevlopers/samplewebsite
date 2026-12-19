@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
+import BookingSteps from "@/components/BookingSteps";
 import { COUPONS, INSURANCE_PER_SEAT, PAYMENT_METHODS } from "@/data/event";
 import { getBus, arrivalTime, durationLabel } from "@/data/buses";
 import {
@@ -143,6 +144,11 @@ export default function CheckoutPage() {
   return (
     <main className="section">
       <div className="container">
+        <BookingSteps
+          current="checkout"
+          backHref={`/buses/${encodeURIComponent(bus.id)}?date=${encodeURIComponent(pending.journeyDate)}`}
+          backLabel="Change seats"
+        />
         <div className="session-head">
           <p className="eyebrow">Checkout</p>
           <h1>Confirm your seats</h1>
@@ -225,7 +231,7 @@ export default function CheckoutPage() {
             <h2 className="card-title">Add-ons</h2>
             <label className="check-row">
               <input type="checkbox" checked={insurance} onChange={(e) => setInsurance(e.target.checked)} />
-              <span>Travel insurance, Rs {INSURANCE_PER_SEAT} per seat</span>
+              <span>Travel insurance, ₹{INSURANCE_PER_SEAT} per seat</span>
             </label>
 
             <h2 className="card-title">Payment</h2>

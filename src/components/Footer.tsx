@@ -1,37 +1,46 @@
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { SITE } from "@/data/event";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
-        <div>
+        <div className="footer-brand">
           <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true">R</span>
-            <span>RouteRide</span>
+            <BrandMark />
+            <span>{SITE.name}</span>
           </Link>
-          <p className="muted">Search buses, choose your seat and get your e-ticket in minutes.</p>
+          <p>
+            Modern intercity bus booking across India. Compare rated coaches, select your exact seat on a live map, and travel with an instant e-ticket.
+          </p>
+          <span className="footer-pill">Interactive demo · No real payments processed</span>
         </div>
         <div>
-          <h4>Important links</h4>
-          <Link href="/#offers">Offers</Link>
+          <h4>Routes &amp; booking</h4>
+          <Link href="/search">Browse all buses</Link>
+          <Link href="/#routes">Popular routes</Link>
           <Link href="/#operators">Operators</Link>
-          <Link href="/#faq">FAQ</Link>
+          <Link href="/trains">Trains (coming soon)</Link>
+        </div>
+        <div>
+          <h4>Travellers</h4>
+          <Link href="/#offers">Offers &amp; coupons</Link>
+          <Link href="/tickets">Track ticket</Link>
+          <Link href="/#faq">Help &amp; FAQ</Link>
           <Link href="/#faq">Cancellation policy</Link>
         </div>
         <div>
-          <h4>Quick links</h4>
-          <Link href="/#search">Bus tickets</Link>
-          <Link href="/#routes">Popular routes</Link>
-          <Link href="/tickets">Track ticket</Link>
-        </div>
-        <div>
-          <h4>Help</h4>
+          <h4>Contact</h4>
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
-          <span className="muted">Support: {SITE.supportLine}</span>
+          <span className="footer-meta">{SITE.supportLine}</span>
+          <span className="footer-meta">Instant on-screen support &amp; e-tickets</span>
         </div>
       </div>
-      <p className="copy container">&copy; {SITE.year} {SITE.name}. All rights reserved. Demo project: no real bookings or payments are made.</p>
+      <div className="container footer-bottom">
+        <span>&copy; {SITE.year} {SITE.name}. All rights reserved.</span>
+        <span>Built with Next.js · Sample booking experience</span>
+      </div>
     </footer>
   );
 }

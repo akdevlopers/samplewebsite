@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import DateStrip from "@/components/DateStrip";
+import BookingSteps from "@/components/BookingSteps";
 import { TRIP_WINDOWS, type TripWindow } from "@/data/event";
 import {
   BUSES,
@@ -57,6 +58,7 @@ export default function SearchResults({ from, to, date, operator }: Props) {
   return (
     <main className="section">
       <div className="container">
+        <BookingSteps current="search" backHref="/" backLabel="Home" />
         <div className="session-head">
           <p className="eyebrow">Bus search</p>
           <h1>{title}</h1>

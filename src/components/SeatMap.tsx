@@ -12,7 +12,17 @@ type Props = {
 export default function SeatMap({ sold, selected, fare, onToggle }: Props) {
   return (
     <div className="busmap">
-      <div className="bus-front" aria-hidden="true">Driver</div>
+      <div className="bus-front" aria-hidden="true">
+        <span>Front</span>
+        <span className="driver-wheel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M12 14.2V21M3.5 10h6.4M14.1 10h6.4" />
+          </svg>
+          Driver
+        </span>
+      </div>
 
       <div className="bus-grid" role="group" aria-label="Seat map">
         {SEAT_ROWS.map((row) => (

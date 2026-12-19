@@ -21,14 +21,14 @@ export const PAYMENT_METHODS = ["UPI", "Debit / credit card", "Net banking"] as 
 
 export const COUPONS: Record<string, { label: string; type: "percent" | "flat"; value: number }> = {
   ROUTE10: { label: "10% off", type: "percent", value: 10 },
-  FIRST150: { label: "Rs 150 off", type: "flat", value: 150 },
+  FIRST150: { label: "₹150 off", type: "flat", value: 150 },
 };
 
 export const OFFERS: { code: string | null; title: string; text: string }[] = [
-  { code: "FIRST150", title: "First ride", text: "Rs 150 off your first booking of one or more seats." },
-  { code: "ROUTE10", title: "Everyday travel", text: "10% off any booking. Use it at checkout." },
-  { code: null, title: "Group travel", text: "Travelling with a group? Ask our team about group fares." },
-  { code: null, title: "Student discount", text: "Show a valid student ID at boarding for a concession." },
+  { code: "FIRST150", title: "First ride", text: "₹150 off your first booking of one or more seats." },
+  { code: "ROUTE10", title: "Everyday travel", text: "10% off any booking. Apply it during checkout." },
+  { code: null, title: "Group travel", text: "Travelling with six or more? Ask our team about group fares." },
+  { code: null, title: "Student discount", text: "Show a valid student ID at boarding for eligible concessions." },
 ];
 
 export const FEATURES = [
@@ -69,7 +69,7 @@ export const FAQS: { category: "General" | "Tickets" | "Payment" | "Cancellation
   {
     category: "Payment",
     q: "Is travel insurance included?",
-    a: "No. It is an optional add-on for Rs 25 per seat, shown at checkout.",
+    a: "No. It is an optional add-on for ₹25 per seat, shown at checkout.",
   },
   {
     category: "Cancellation",

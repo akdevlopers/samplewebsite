@@ -1,8 +1,11 @@
 import Link from "next/link";
 import FaqTabs from "@/components/FaqTabs";
+import HeroArt from "@/components/HeroArt";
+import InlineTrack from "@/components/InlineTrack";
 import Offers from "@/components/Offers";
 import Operators from "@/components/Operators";
 import PopularRoutes from "@/components/PopularRoutes";
+import RouteMarquee from "@/components/RouteMarquee";
 import SearchForm from "@/components/SearchForm";
 import WhyChoose from "@/components/WhyChoose";
 import { SITE } from "@/data/event";
@@ -10,46 +13,61 @@ import { SITE } from "@/data/event";
 export default function Home() {
   return (
     <main>
-      <section className="hero-banner hero-banner-bus" id="home">
-        <div className="container">
-          <div className="hero-banner-copy">
-            <p className="hero-pill">{SITE.name} · Bus tickets {SITE.year}</p>
+      <section className="hero" id="home">
+        <HeroArt />
+        <div className="container hero-inner">
+          <div className="hero-content">
+            <p className="hero-badge">
+              <span className="hero-badge-dot" aria-hidden="true" />
+              {SITE.name} · Modern Intercity Coach Platform
+            </p>
             <h1>
-              Book your bus seat
-              <br />
-              <span className="red-light">in a few taps.</span>
+              Intercity travel, <span>redefined.</span>
             </h1>
-            <p className="hero-lead">{SITE.tagline}</p>
-            <div className="hero-actions">
-              <a className="btn btn-white" href="#search">Search buses</a>
-              <Link className="btn btn-ghost" href="/tickets">Track ticket</Link>
+            <p className="hero-lead">
+              Compare vetted AC sleeper &amp; seater coaches, choose your exact seat on a live 2+2 map, and travel with an instant e-ticket.
+            </p>
+            <div className="hero-cta">
+              <a className="btn btn-primary btn-lg" href="#search">
+                Search departures
+              </a>
+              <Link className="btn btn-glass btn-lg" href="#routes">
+                Explore routes
+              </Link>
+            </div>
+            <div className="hero-trust">
+              <div>
+                <strong>4.2+</strong>
+                <span>Avg operator rating</span>
+              </div>
+              <span className="trust-sep" aria-hidden="true" />
+              <div>
+                <strong>10 min</strong>
+                <span>Exclusive seat hold</span>
+              </div>
+              <span className="trust-sep" aria-hidden="true" />
+              <div>
+                <strong>80%</strong>
+                <span>Early cancel refund</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="search-wrap" id="search">
+      <section className="search-dock-wrap" id="search">
         <div className="container">
           <SearchForm />
         </div>
       </section>
 
+      <RouteMarquee />
+
       <PopularRoutes />
       <Offers />
       <WhyChoose />
       <Operators />
-
-      <section className="section section-soft" id="track">
-        <div className="container track-band">
-          <div>
-            <p className="eyebrow">Track ticket</p>
-            <h2>Already booked?</h2>
-            <p className="muted">Find any booking with its booking ID and the email you used.</p>
-          </div>
-          <Link className="btn btn-red" href="/tickets">Track ticket</Link>
-        </div>
-      </section>
-
+      <InlineTrack />
       <FaqTabs />
     </main>
   );

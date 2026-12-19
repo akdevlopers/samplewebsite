@@ -3,41 +3,45 @@ import Link from "next/link";
 export default function TrainsPage() {
   return (
     <main>
-      <section className="hero-banner hero-banner-train">
-        <div className="container hero-banner-copy">
-          <p className="hero-pill">Train tickets · Coming soon</p>
-          <h1>Train Ticket Booking</h1>
-          <p className="hero-lead">
-            Train booking is coming soon. Bus booking is available now.
+      <section className="sub-hero">
+        <div className="container">
+          <p className="hero-badge">
+            <span className="hero-badge-dot is-amber" aria-hidden="true" />
+            Rail booking · Launching soon
           </p>
-          <div className="hero-actions">
-            <Link className="btn btn-white" href="/#search">Search buses</Link>
+          <h1>Intercity train tickets</h1>
+          <p className="hero-lead">
+            Rail booking is on our roadmap. Coach bookings across 6 major corridors are live right now.
+          </p>
+          <div className="hero-cta">
+            <Link className="btn btn-primary btn-lg" href="/search">Browse live coaches</Link>
+            <Link className="btn btn-glass btn-lg" href="/">Back to home</Link>
           </div>
         </div>
       </section>
 
-      <section className="search-wrap">
+      <section className="search-dock-wrap is-compact">
         <div className="container">
-          <div className="search-panel static-panel" aria-label="Train search (coming soon)">
-            <div className="search-bar">
-              <div className="bar-field is-disabled">
-                <span className="bar-label">From</span>
-                <span className="bar-value">Select station</span>
+          <div className="search-dock is-disabled-dock" aria-label="Train search coming soon">
+            <div className="search-grid is-rail">
+              <div className="dock-field is-disabled">
+                <span className="dock-label">From station</span>
+                <span className="dock-placeholder">Select station</span>
               </div>
-              <div className="bar-field is-disabled">
-                <span className="bar-label">To</span>
-                <span className="bar-value">Select station</span>
+              <div className="dock-field is-disabled">
+                <span className="dock-label">To station</span>
+                <span className="dock-placeholder">Select station</span>
               </div>
-              <div className="bar-field is-disabled bar-date">
-                <span className="bar-label">Date of journey</span>
-                <span className="bar-value">Not available</span>
+              <div className="dock-field is-disabled dock-date">
+                <span className="dock-label">Journey date</span>
+                <span className="dock-placeholder">Coming soon</span>
               </div>
-              <button type="button" className="bar-search" disabled>
+              <button type="button" className="dock-submit" disabled>
                 Search trains
               </button>
             </div>
-            <p className="muted small static-note">
-              Train search is coming soon. <Link href="/#search">Search buses instead</Link>.
+            <p className="dock-note">
+              Train search is not available yet. <Link href="/search">Search live buses instead &rarr;</Link>
             </p>
           </div>
         </div>

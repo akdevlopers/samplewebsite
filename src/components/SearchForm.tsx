@@ -11,7 +11,7 @@ const CITIES = allCities();
 const SERVICES: { key: string; label: string; live: boolean; href?: string; icon: ReactNode }[] = [
   {
     key: "buses",
-    label: "Buses",
+    label: "Coaches & Buses",
     live: true,
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -67,6 +67,7 @@ export default function SearchForm() {
   const [to, setTo] = useState("");
   const [date, setDate] = useState("");
   const [error, setError] = useState("");
+  const activeDate = date || today;
 
   const swap = () => {
     setFrom(to);
@@ -76,25 +77,25 @@ export default function SearchForm() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!from || !to) {
-      setError("Choose where you are leaving from and going to.");
+      setError("Choose your departure and destination cities.");
       return;
     }
     if (from === to) {
-      setError("Leaving from and going to must be different.");
+      setError("Departure and destination must be different cities.");
       return;
     }
-    if (!date) {
-      setError("Choose a journey date.");
+    if (!activeDate) {
+      setError("Select a travel date.");
       return;
     }
     setError("");
-    router.push(`/search?${new URLSearchParams({ from, to, date }).toString()}`);
+    router.push(`/search?${new URLSearchParams({ from, to, date: activeDate }).toString()}`);
   };
 
   return (
-    <form className="search-panel" onSubmit={submit} noValidate aria-label="Search buses">
+    <form className="search-dock" onSubmit={submit} noValidate aria-label="Search buses">
       <div className="service-row">
-        <div className="service-tabs" role="tablist" aria-label="Services">
+        <div className="service-tabs" role="tablist" aria-label="Travel mode">
           {SERVICES.map((s) => {
             const content = (
               <>
@@ -117,10 +118,9 @@ export default function SearchForm() {
                 role="tab"
                 aria-selected={s.live}
                 aria-disabled={!s.live}
-                title={s.live ? undefined : "Coming soon"}
                 className={`service-tab ${s.live ? "is-active" : ""}`}
                 onClick={() => {
-                  if (!s.live) setError(`${s.label} booking is coming soon. Buses are live.`);
+                  if (!s.live) setError(`${s.label} booking is coming soon. Coach bookings are live now.`);
                 }}
               >
                 {content}
@@ -128,48 +128,53 @@ export default function SearchForm() {
             );
           })}
         </div>
-        <p className="service-tagline">Pick your seat and get an instant e-ticket</p>
+        <div className="service-hint">
+          <span className="live-dot" aria-hidden="true" />
+          <span>14 daily departures · Live seat inventory</span>
+        </div>
       </div>
 
-      <div className="search-bar">
-        <label className="bar-field">
-          <span className="bar-label">Leaving from</span>
+      <div className="search-grid">
+        <label className="dock-field">
+          <span className="dock-label">From</span>
           <select value={from} onChange={(e) => setFrom(e.target.value)}>
-            <option value="">Select city</option>
+            <option value="">Origin city</option>
             {CITIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </label>
 
-        <button type="button" className="swap-round" onClick={swap} aria-label="Swap cities">
-          &#8644;
+        <button type="button" className="dock-swap" onClick={swap} aria-label="Swap origin and destination">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4" />
+          </svg>
         </button>
 
-        <label className="bar-field">
-          <span className="bar-label">Going to</span>
+        <label className="dock-field">
+          <span className="dock-label">To</span>
           <select value={to} onChange={(e) => setTo(e.target.value)}>
-            <option value="">Select city</option>
+            <option value="">Destination city</option>
             {CITIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </label>
 
-        <label className="bar-field bar-date">
-          <span className="bar-label">Departure</span>
+        <label className="dock-field dock-date">
+          <span className="dock-label">Journey date</span>
           <input
             type="date"
-            value={date}
+            value={activeDate}
             min={today}
             onChange={(e) => setDate(e.target.value)}
           />
         </label>
 
-        <div className="bar-quick" role="group" aria-label="Quick dates">
+        <div className="dock-quick" role="group" aria-label="Quick dates">
           <button
             type="button"
-            className={`quick-btn ${today && date === today ? "is-active" : ""}`}
+            className={`quick-pill ${today && activeDate === today ? "is-active" : ""}`}
             disabled={!today}
             onClick={() => setDate(today)}
           >
@@ -177,7 +182,7 @@ export default function SearchForm() {
           </button>
           <button
             type="button"
-            className={`quick-btn ${tomorrow && date === tomorrow ? "is-active" : ""}`}
+            className={`quick-pill ${tomorrow && activeDate === tomorrow ? "is-active" : ""}`}
             disabled={!tomorrow}
             onClick={() => setDate(tomorrow)}
           >
@@ -185,12 +190,15 @@ export default function SearchForm() {
           </button>
         </div>
 
-        <button type="submit" className="bar-search">
-          Search <span aria-hidden="true">&rsaquo;</span>
+        <button type="submit" className="dock-submit">
+          <span>Search</span>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
         </button>
       </div>
 
-      <p className="form-error" role="alert">{error}</p>
+      {error ? <p className="dock-error" role="alert">{error}</p> : null}
     </form>
   );
 }

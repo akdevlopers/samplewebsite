@@ -1,26 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import BrandMark from "@/components/BrandMark";
 
 const LINKS = [
-  { href: "/#search", label: "Buses" },
+  { href: "/#routes", label: "Routes" },
   { href: "/#offers", label: "Offers" },
+  { href: "/#experience", label: "Features" },
   { href: "/#operators", label: "Operators" },
-  { href: "/tickets", label: "Track ticket" },
-  { href: "/#faq", label: "Need help" },
+  { href: "/#faq", label: "Help" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const isHome = pathname === "/";
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${isHome ? "navbar-hero" : "navbar-solid"}`}>
       <div className="container navbar-inner">
         <Link className="brand" href="/" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">R</span>
-          <span>RouteRide</span>
+          <BrandMark />
+          <span className="brand-name">RouteRide</span>
         </Link>
 
         <nav className={`nav ${open ? "is-open" : ""}`} aria-label="Main">
@@ -29,11 +33,17 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <Link className="nav-mobile-only" href="/tickets" onClick={close}>
+            Track ticket
+          </Link>
         </nav>
 
         <div className="navbar-actions">
-          <Link className="btn btn-red btn-sm" href="/#search">
-            Search buses
+          <Link className="nav-ghost" href="/tickets" onClick={close}>
+            Track ticket
+          </Link>
+          <Link className="btn btn-primary btn-sm nav-cta" href={isHome ? "/#search" : "/search"} onClick={close}>
+            Book a seat
           </Link>
           <button
             type="button"

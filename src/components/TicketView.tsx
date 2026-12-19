@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import BookingSteps from "@/components/BookingSteps";
 import { SITE } from "@/data/event";
 import { arrivalTime, durationLabel, getBus } from "@/data/buses";
 import {
@@ -20,6 +21,7 @@ export default function TicketView({ id }: { id: string }) {
   const bookings = parseBookings(useStoredText(KEYS.bookings));
   const now = useNow();
   const [confirming, setConfirming] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
 
   const booking = bookings.find((b) => b.id === id.toUpperCase());
   const bus = booking ? getBus(booking.busId) : undefined;
@@ -56,9 +58,22 @@ export default function TicketView({ id }: { id: string }) {
 
   const isCancelled = booking.status === "cancelled";
 
+  const copyId = async () => {
+    try {
+      await navigator.clipboard.writeText(booking.id);
+    } catch {
+      // Clipboard may be blocked; still acknowledge click.
+    }
+    setCopiedId(true);
+    window.setTimeout(() => setCopiedId(false), 1800);
+  };
+
   return (
     <main className="section">
       <div className="container narrow">
+        <div className="no-print">
+          <BookingSteps current="ticket" backHref="/tickets" backLabel="Track another ticket" />
+        </div>
         <div className="ticket-view">
           <div className="ticket-main">
             <div className="ticket-head">
@@ -88,7 +103,10 @@ export default function TicketView({ id }: { id: string }) {
 
           <div className="ticket-stub">
             <span className="stub-label">Booking ID</span>
-            <strong className="stub-id">{booking.id}</strong>
+            <button type="button" className="stub-id stub-copy" onClick={copyId} title="Copy booking ID">
+              {booking.id}
+            </button>
+            <span className="stub-hint no-print">{copiedId ? "Copied to clipboard" : "Tap ID to copy"}</span>
             <span className="stub-label">Paid</span>
             <strong className="stub-value">{rupees(booking.total)}</strong>
             <div className="barcode" aria-hidden="true" />
@@ -101,7 +119,7 @@ export default function TicketView({ id }: { id: string }) {
           </p>
         ) : null}
 
-        <div className="ticket-actions">
+        <div className="ticket-actions no-print">
           <button type="button" className="btn btn-outline" onClick={() => window.print()}>
             Print ticket
           </button>
@@ -122,7 +140,7 @@ export default function TicketView({ id }: { id: string }) {
                   ? "The bus leaves in less than 2 hours, so this booking is non-refundable."
                   : `You will get a ${previewPct}% refund: ${rupees(previewRefund ?? 0)} of ${rupees(booking.total)}.`}
             </p>
-            <div className="ticket-actions">
+            <div className="ticket-actions no-print">
               <button type="button" className="btn btn-red" onClick={cancel}>
                 Confirm cancellation
               </button>
@@ -133,7 +151,7 @@ export default function TicketView({ id }: { id: string }) {
           </div>
         ) : null}
 
-        <details className="policy card">
+        <details className="policy card no-print">
           <summary>Cancellation policy</summary>
           <ul className="list">
             <li>12 or more hours before departure: 80% refund.</li>

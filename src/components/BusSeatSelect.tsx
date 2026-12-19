@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import SeatMap from "@/components/SeatMap";
+import BookingSteps from "@/components/BookingSteps";
 import { HOLD_MINUTES, MAX_SEATS } from "@/data/event";
 import {
   arrivalTime,
@@ -112,6 +113,11 @@ export default function BusSeatSelect({ busId, date }: { busId: string; date: st
   return (
     <main className="section">
       <div className="container">
+        <BookingSteps
+          current="seats"
+          backHref={`/search?from=${encodeURIComponent(bus.from)}&to=${encodeURIComponent(bus.to)}&date=${encodeURIComponent(date)}`}
+          backLabel="Back to results"
+        />
         <div className="session-head">
           <p className="eyebrow">{bus.departs} · {bus.kind} · {formatJourneyDate(date)}</p>
           <h1>{bus.from} to {bus.to}</h1>
