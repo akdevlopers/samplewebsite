@@ -30,6 +30,9 @@ export default function ScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timers = new Set<number>();
+    // Elements this run is watching. Kept separately from the data attribute so a
+    // second run (React runs effects twice in development) picks hidden ones up again.
+    const watched = new WeakSet<Element>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -51,6 +54,13 @@ export default function ScrollReveal() {
 
     const scan = () => {
       document.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => {
+        if (watched.has(el)) return;
+        if (el.dataset.reveal === "out") {
+          // Hidden by an earlier run that is no longer watching it.
+          watched.add(el);
+          io.observe(el);
+          return;
+        }
         if (el.dataset.reveal) return;
         if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
           el.dataset.reveal = "done"; // already on screen: leave it alone
@@ -61,6 +71,7 @@ export default function ScrollReveal() {
         el.dataset.revealDelay = String(delay);
         el.style.setProperty("--reveal-delay", `${delay}ms`);
         el.dataset.reveal = "out";
+        watched.add(el);
         io.observe(el);
       });
     };
@@ -80,6 +91,10 @@ export default function ScrollReveal() {
       io.disconnect();
       cancelAnimationFrame(frame);
       timers.forEach((t) => window.clearTimeout(t));
+      // Never leave anything hidden once this stops watching.
+      document.querySelectorAll<HTMLElement>('[data-reveal="out"], [data-reveal="in"]').forEach((el) => {
+        el.removeAttribute("data-reveal"); // a later run can animate it again
+      });
     };
   }, []);
 
